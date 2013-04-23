@@ -1,2 +1,52 @@
 This function provides a useful tool for plotting GIS data using the world and country maps provided within the package, or your own shapefiles loaded via readShapePoly() in the package [maptools](http://cran.r-project.org/web/packages/maptools/index.html).
 
+There is a **map of the world** included in the sparta package, originally sourced from [Natural Earth](http://www.naturalearthdata.com/). To plot this map try the following:
+
+    > #Load the map
+    > data(world)
+    > 
+    > #Plot the map
+    > plot_GIS(world, main = "World Map", grid.div = 10)
+
+![Example 1](http://i1286.photobucket.com/albums/a619/BRCsparta/example1_zpsfa0e1e85.jpeg)
+
+Here we have selected to map the world shape file, giving our plot the title 'World Map', and have set our grid line intervals to 10.
+
+Next we can plot the same map but this time specify the region we want to plot using xlim and ylim and change the colour of sea and land to something more appropriate:
+
+    > plot_GIS(world, main = "World Map", grid.div = 10, xlim = c(-10,20), ylim = c(30,60),
+               fill.col = "lightgreen", bg.col = "lightblue")
+
+![Example 2](http://i1286.photobucket.com/albums/a619/BRCsparta/example2_zps174da5d9.jpeg)
+
+Building on the previous example, here we change the colour of the grid lines and their scale, and add some axis labels:
+
+    > plot_GIS(world, main = "World Map", grid.div = 5, grid.col = 'black', xlab = 'Longitude',
+               ylab = 'Latitude', xlim = c(-10,20), ylim = c(30,60), fill.col = "lightgreen",
+               bg.col = "lightblue")
+
+![Example 3](http://i1286.photobucket.com/albums/a619/BRCsparta/example3_zps959ab622.jpeg)
+
+We may wish to create a much simpler plot than this. For example, below we create a plot with no labels, axes or grid:
+
+    > plot_GIS(world, xlab="", ylab="", show.axis = FALSE, show.grid = FALSE, fill.col = "lightgreen",
+               no.margin = TRUE, xlim = c(-20,55), ylim = c(-40,40))
+
+![Example 4](http://i1286.photobucket.com/albums/a619/BRCsparta/example4_zpsf6d9f685.jpeg)
+
+So far we have been defining our plot area using latitude and longitude. We can instead use the name of countries, or a list of names:
+
+    > countries<-c('England','Wales','Scotland','Ireland','N. Ireland')
+    > # To see a list of all names available type 'world$name'
+    > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen", bg.col ="lightblue")
+
+![Example 5](http://i1286.photobucket.com/albums/a619/BRCsparta/example5_zps9ab895e5.jpeg)
+
+There are a couple of issues with this map. First the axis tick marks are at odd values because of the limits of our x- and y-axes. Also because there is an island out to the far left that we are not interested in our map is wider than we would like. We can ask the plot to round the axis ticks and the axis limits to the nearest grid division by using the grid.div and round.grid. To correct for the westerly island that is distorting our map we can manually set the x-axis limits using xlim.  
+
+    > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
+               bg.col = "lightblue", grid.div=1, round.grid=TRUE, xlim=c(-11,2))
+
+![Example 6](http://i1286.photobucket.com/albums/a619/BRCsparta/example6_zpsd7c3357b.jpeg)
+
+    
