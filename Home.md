@@ -1,1 +1,0 @@
-Welcome to the sparta wiki. Here are a collection of useful pages including walk-through tutorials for important functions within the sparta package. Click on the pages tab above to see them.
