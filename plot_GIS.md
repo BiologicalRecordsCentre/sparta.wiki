@@ -12,6 +12,8 @@ There is a **map of the world** included in the sparta package, originally sourc
 
 Here we have selected to map the world shape file, giving our plot the title 'World Map', and have set our grid line intervals to 10.
 
+Tip: If you are using R studio run the following code at the start of your session to get maps to appear in a new window '
+
 Next we can plot the same map but this time specify the region we want to plot using xlim and ylim and change the colour of sea and land to something more appropriate:
 
     > plot_GIS(world, main = "World Map", grid.div = 10, xlim = c(-10,20), ylim = c(30,60),
@@ -42,11 +44,14 @@ So far we have been defining our plot area using latitude and longitude. We can 
 
 ![Example 5](http://i1286.photobucket.com/albums/a619/BRCsparta/example5_zps9ab895e5.jpeg)
 
-There are a couple of issues with this map. First the axis tick marks are at odd values because of the limits of our x- and y-axes. Also because there is an island out to the far left that we are not interested in our map is wider than we would like. We can ask the plot to round the axis ticks and the axis limits to the nearest grid division by using the grid.div and round.grid. To correct for the westerly island that is distorting our map we can manually set the x-axis limits using xlim.  
+There are a couple of issues with this map. First the axis tick marks are at odd values because of the limits of our x- and y-axes. Also because there is an island out to the far left that we are not interested in our map is wider than we would like. We can ask the plot to round the axis ticks and axis limits to the nearest grid division by using the grid.div and round.grid arguements. To correct for the westerly island that is distorting our map we can manually set the x-axis limits using xlim.  
 
     > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
                bg.col = "lightblue", grid.div=1, round.grid=TRUE, xlim=c(-11,2))
 
 ![Example 6](http://i1286.photobucket.com/albums/a619/BRCsparta/example6_zpsd7c3357b.jpeg)
 
-    
+We are starting to get more towards what we're after now. However, what if we didn't want the boundary lines of England, Scotland and Northern Ireland? Simple, all we do is add the argument, *dissolve = TRUE*:
+
+> plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
+               bg.col = "lightblue", grid.div=1, round.grid=TRUE, xlim=c(-11,2))
