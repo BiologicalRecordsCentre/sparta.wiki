@@ -32,8 +32,7 @@ Building on the previous example, here we change the colour of the grid lines an
 
 We may wish to create a much simpler plot than this. For example, below we create a plot with no labels, axes or grid:
 
-    > plot_GIS(show.axis = FALSE, show.grid = FALSE, fill.col = "lightgreen",
-               no.margin = TRUE, xlim = c(-20,55), ylim = c(-40,40))
+    > plot_GIS(show.axis = FALSE, show.grid = FALSE, fill.col = "lightgreen", no.margin = TRUE, xlim = c(-20,55), ylim = c(-40,40))
 
 ![Example 4](http://i1286.photobucket.com/albums/a619/BRCsparta/example4_zpsf6d9f685.jpeg)
 
