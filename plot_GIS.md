@@ -58,7 +58,7 @@ We are starting to get more towards what we're after now. However, what if we di
 
 ![Example 7](http://i1286.photobucket.com/albums/a619/BRCsparta/example7_zps53a37d52.jpeg)
 
-Now we are happy with how the map looks we can add points and text. To do this we simple use the points() and text() arguments you may be familiar with from other plotting functions in R. Here we add the names of capital cities: 
+Now we are happy with how the map looks we can add points and text. To do this we simply use the *points()* and *text()* arguments you may be familiar with from other plotting functions in R. Here we add the names of capital cities: 
 
 
     > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
