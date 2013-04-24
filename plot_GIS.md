@@ -57,3 +57,18 @@ We are starting to get more towards what we're after now. However, what if we di
                bg.col = "lightblue", grid.div=1, round.grid=TRUE, xlim=c(-11,2), dissolve = TRUE)
 
 ![Example 7](http://i1286.photobucket.com/albums/a619/BRCsparta/example7_zps53a37d52.jpeg)
+
+Now we are happy with how the map looks we can add points and text. To do this we simple use the points() and text() arguments you may be familiar with from other plotting functions in R. Here we add the names of capital cities: 
+
+
+    > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
+               bg.col = "lightblue", grid.div=1, round.grid=TRUE, xlim=c(-11,2), dissolve = TRUE)
+    >
+    > city.x.coordinates = c(0.1062, -3.2200, -3.1771, -6.2661, -5.9167)
+    > city.y.coordinates = c(51.5171, 55.9500, 51.4780, 53.3428, 54.6000)
+    > points(city.x.coordinates,city.y.coordinates,pch=16, col="red")
+    > text(city.x.coordinates[1:2], city.y.coordinates[1:2], labels = c("London", "Edinburgh"), col="black", pos=1)
+    > text(city.x.coordinates[3], city.y.coordinates[3], labels = "Cardiff", col="black", pos=3)
+    > text(city.x.coordinates[4:5], city.y.coordinates[4:5], labels = c("Dublin", "Belfast"), col="black", pos=2)
+
+![Example 8](http://i1286.photobucket.com/albums/a619/BRCsparta/example8_zps1810d83d.jpeg)
