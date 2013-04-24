@@ -36,7 +36,7 @@ We may wish to create a much simpler plot than this. For example, below we creat
 
 ![Example 4](http://i1286.photobucket.com/albums/a619/BRCsparta/example4_zpsf6d9f685.jpeg)
 
-So far we have been defining our plot area using latitude and longitude. We can instead use the name of countries, or a list of names:
+So far we have been defining our plot area using latitude and longitude. We can instead use the name of a country, or a list of names:
 
     > countries<-c('England','Wales','Scotland','Ireland','N. Ireland')
     > # To see a list of all names available type 'world$name'
