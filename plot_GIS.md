@@ -53,5 +53,7 @@ There are a couple of issues with this map. First the axis tick marks are at odd
 
 We are starting to get more towards what we're after now. However, what if we didn't want the boundary lines of England, Scotland and Northern Ireland? Simple, all we do is add the argument, *dissolve = TRUE*:
 
-> plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
-               bg.col = "lightblue", grid.div=1, round.grid=TRUE, xlim=c(-11,2))
+    > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
+               bg.col = "lightblue", grid.div=1, round.grid=TRUE, xlim=c(-11,2), dissolve = TRUE)
+
+![Example 7](http://i1286.photobucket.com/albums/a619/BRCsparta/example7_zps53a37d52.jpeg)
