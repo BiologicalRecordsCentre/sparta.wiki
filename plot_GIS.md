@@ -3,7 +3,7 @@ This function provides a useful tool for plotting GIS data using the world and c
 There is a **map of the world** included in the sparta package, originally sourced from [Natural Earth](http://www.naturalearthdata.com/). To plot this map try the following:
     
     > # Load sparta
-    > library(sparta)    >
+    > library(sparta)    
     >
     > #Load the map
     > data(world)
