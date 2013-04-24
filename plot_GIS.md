@@ -72,3 +72,17 @@ Now we are happy with how the map looks we can add points and text. To do this w
     > text(city.x.coordinates[4:5], city.y.coordinates[4:5], labels = c("Dublin", "Belfast"), col="black", pos=2)
 
 ![Example 8](http://i1286.photobucket.com/albums/a619/BRCsparta/example8_zps1810d83d.jpeg)
+
+Earlier on we used the round.grid argument to ensure that the axis tick marks, as well as the axis limits were at sensible points. When round.grid is set to TRUE, the plotting function uses the value in grid.div (which defaults to 1) as the figure to round to. To make this clear, look at the following example. In this scenario we define an area to plot using xlim and ylim but tell the function to round to the nearest ten. You can see on the final plot the area we defined using xlim and ylim, shown as a dashed red rectangle.  The function has then rounded the tick marks and axis ranges to the nearest 10.
+
+    > plot_GIS(world, main = "This is Sparta!", xlim=c(15,25), ylim = c(33,43), grid.div = 10,
+               fill.col = "lightgreen", bg.col = "lightblue", round.grid=TRUE)
+    > rect(15,33,25,43, border ="red", lty=2)
+    > points(x = 22.4303, y = 37.0765, col="red", pch=16, cex = 1.7)
+    > text(x = 22.4303, y = 37.0765, labels = "Sparta", pos = 2, cex = 1.5)
+
+![Example 9](http://i1286.photobucket.com/albums/a619/BRCsparta/example9_zps5c7ac39b.jpeg)
+
+Time for a biological example. Here we are going to make use of a great function called 'rgbif' which gets data straight from [GBIF](http://www.gbif.org/) (Global Biodiversity Information Facility). If you don't have this install it first:
+
+    > 
