@@ -141,3 +141,9 @@ The **full results** can be found in the elements of 'fres_out' (shown below), f
 Also produced is a .pdf with species specific results. Navigate to the folder you specified for your output (type sinkdir into R for the location). Open 'Unicorns_frescaloXXXXXX/Maps_Results/Standard Frescalo Plots.pdf'. The first page of the .pdf shows the summary statistics for all species. Subsequent pages show the distribution, neighbourhood frequency, adjusted frequency and time factor plot for each species included in the analysis.  
 
 Since sparta has be developed for use in the UK to date, some features may not function as expected for data from other regions. If working with data from outside the UK Plot_Fres (an argument in *frescalo()*) should be set to false, since mapping for regions other than the UK are still in development. Similarly plot(fres_out) will be unable to draw maps for data not on the UK national grid. However, as long as a weights file is provided, all other features should function.
+
+__________
+
+###References
+
+>Hill, M.H. (2011) Local frequency as a key to interpreting species occurrence data when recording effort is not known. Methods in Ecology & Evolution, 3 (1), 195-205.
