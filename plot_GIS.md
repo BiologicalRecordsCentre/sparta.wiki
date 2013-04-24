@@ -83,6 +83,21 @@ Earlier on we used the round.grid argument to ensure that the axis tick marks, a
 
 ![Example 9](http://i1286.photobucket.com/albums/a619/BRCsparta/example9_zps5c7ac39b.jpeg)
 
-Time for a biological example. Here we are going to make use of a great function called 'rgbif' which gets data straight from [GBIF](http://www.gbif.org/) (Global Biodiversity Information Facility). If you don't have this install it first:
+Time for a biological example. Here we are going to make use of a great function called 'rgbif' which gets data straight from [GBIF](http://www.gbif.org/) (Global Biodiversity Information Facility). If you don't have this install it (to install it we first need a package called devtools, the same package you used to install sparta):
 
-    > 
+    > # install devtools if you don't have it already
+    > # install.packages("devtools")
+    > library(devtools)
+    > install_github('rgbif', 'ropensci')
+    > library(rgbif)
+
+With the rgbif package installed we can then download data for a given species. Here we download the records for *Falco subbuteo* (Eurasian Hobby), from the Netherlands. This may take a minute to download.
+
+    > spp<-occurrencelist(scientificname="Falco subbuteo", coordinatestatus = TRUE, originisocountrycode="NL", maxresults=100)
+
+Now that we have our data we can plot a map of the Netherlands and add the records we just downloaded:
+
+    > plot_GIS("Netherlands", round.grid = TRUE, xlab = "Long", ylab = "Lat", main = "Falco subbuteo", grid.div = 0.5)
+    > points(spp$decimalLongitude, spp$decimalLatitude, pch = 16, col = "blue4", cex = 0.8)
+
+![Example 10](http://i1286.photobucket.com/albums/a619/BRCsparta/example10_zps228498a0.jpeg)
