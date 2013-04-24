@@ -46,7 +46,7 @@ So far we have been defining our plot area using latitude and longitude. We can 
 
 There are a couple of issues with this map. First the axis tick marks are at odd values because of the limits of our x- and y-axes. Also, because there is an island out to the far left that we are not interested in, our map is wider than we would like. We can ask the plot to round the axis ticks and axis limits to the nearest grid division by using the grid.div and round.grid arguments. To correct for the westerly island that is distorting our map we can manually set the x-axis limits using xlim.  
 
-    > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE,fill.col = "lightgreen",
+    > plot_GIS(countries, main="UK Capital Cities", show.grid = FALSE, fill.col = "lightgreen",
                bg.col = "lightblue", grid.div = 1, round.grid = TRUE, xlim = c(-11,2))
 
 ![Example 6](http://i1286.photobucket.com/albums/a619/BRCsparta/example6_zpsd7c3357b.jpeg)
