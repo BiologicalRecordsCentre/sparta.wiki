@@ -81,3 +81,15 @@ sparta_out$model_methods provides the **results from the list length (LL) and mi
     62 -1.7119060 8.691399e-02  88.0879473  -6.6388866
 
 This example data could be interpreted in the following way: Species 10 has a slight negative trend estimated across all basic methods (plr = -0.11, Telfer = -0.09, prop.diff = -0.27) and virtually no trend from the modelling methods (List-length = 0.001, mixed-model = 0.001).
+
+__________
+
+###References
+
+>Hill, M.H. (2011) Local frequency as a key to interpreting species occurrence data when recording effort is not known. Methods in Ecology & Evolution, 3 (1), 195-205.
+
+>Roy, H.E., Adriaens, T., Isaac, N.J.B. *et al*. (2012) Invasive alien predator causes rapid declines of native European ladybirds. Diversity & Distributions, 18, 717-725. 
+
+>Szabo, J.K., Vesk, P.A., Baxter, P.W.J., & Possingham, H.P. (2010) Regional avian species declines estimated from volunteer-collected long-term data using List Length Analysis. Ecological Applications, 20, 2157–2169. 
+
+>Telfer, M.G., Preston, C.D., & Rothery, P. (2002) A general method for measuring relative change in range size from biological atlas data. Biological Conservation, 107, 99–109.
