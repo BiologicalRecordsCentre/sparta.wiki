@@ -1,16 +1,16 @@
 To do a **frescalo** analysis of the example data try the following:
     
-    > # Set your 'sinkdir', this is where output will be saved. Some results are also returned 
-    > # to your R environment
-    > sinkdir <- getwd()
-    >
-    > # Load the example data
-    > data(ex_dat) 
-    >
-    > fres_out <- frescalo(data = ex_dat,
-    >                  taxon_name = 'Unicorns',
-    >                  time_periods = data.frame(start=c(1980,1990),end=c(1989,1999)),
-    >                  sinkdir = sinkdir)
+    # Set your 'sinkdir', this is where output will be saved. Some results are also returned 
+    # to your R environment
+    sinkdir <- getwd()
+    
+    # Load the example data
+    data(ex_dat) 
+    
+    fres_out <- frescalo(data = ex_dat,
+                         taxon_name = 'Unicorns',
+                         time_periods = data.frame(start=c(1980,1990),end=c(1989,1999)),
+                         sinkdir = sinkdir)
 
 You will see a number of different **outputs** come to your console. First is the output from Frescalo itself, reporting on progress through the analysis. 
 
@@ -81,7 +81,8 @@ The function you just ran returned a **'frescalo' class object** to 'fres_out', 
 
 The **full results** can be found in the elements of 'fres_out' (shown below), fres_out$trend, fres_out$freq, fres_out$stat and fres_out$lm_stats. Additionally fres_out$log contains information from frescalo's log file and fres_out$path gives the file path to where these are saved (within the working directory you specified earlier). For more details on these elements take a look at the **frescalo help file** (enter '?frescalo' into the R console).
 
-    > head(fres_out$trend)
+    head(fres_out$trend)
+
          Species   Time TFactor StDev Count spt est N>0.00 N>0.98
     1 Species 11 1984.5   0.349 0.148     6   6   6    327      0
     2 Species 11 1994.5   0.222 0.132     4   3   3    327      0
@@ -90,7 +91,8 @@ The **full results** can be found in the elements of 'fres_out' (shown below), f
     5 Species 20 1984.5   0.265 0.068    18  16  16    984      0
     6 Species 20 1994.5   0.117 0.059     6   4   4    984      0
     
-    > head(fres_out$freq)
+    head(fres_out$freq)
+
       Location    Species Pres   Freq  Freq1   SDFrq1 Rank Rank1
     1     HP40  Species 3    0 0.0005 0.8907       NA    1 0.828
     2     HP40 Species 42    0 0.0001 0.3179 867.5602    2 1.655
@@ -99,7 +101,8 @@ The **full results** can be found in the elements of 'fres_out' (shown below), f
     5     HP51  Species 3    0 0.0026 0.7856  24.3282    1 1.194
     6     HP51 Species 42    0 0.0001 0.0519   1.1333    2 2.388
     
-    > head(fres_out$stat)
+    head(fres_out$stat)
+
       Location Loc_no No_spp Phi_in  Alpha Wgt_n2 Phi_out Spnum_in
     1     HP40      1      0  0.000 999.99  29.25    0.74        0
     2     HP50      2      0  0.003 427.77  31.67    0.74        0
@@ -115,7 +118,8 @@ The **full results** can be found in the elements of 'fres_out' (shown below), f
     5       0.8   32
     6       0.9   31
     
-    > head(fres_out$lm_stats)
+    head(fres_out$lm_stats)
+
       SPECIES       NAME       b         a b_std_err b_tval b_pval
     1      S1 Species 11 -0.0127  25.55215        NA     NA     NA
     2     S10 Species 23  0.0486 -96.44570        NA     NA     NA
