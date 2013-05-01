@@ -14,7 +14,7 @@ This function requires you to have two tables, one a table of distances, and one
     5 SP04 SP00    40
     6 SP05 SP00    50
 
-This table has the names of the two site between which we are measuring the distance in the first two columns and then the distance between them in the third column. If you are unsure how to make a table like this from your data look at the section below on [how to make a distance table](#b)
+This table has the names of the two sites between which we are measuring the distance in the first two columns and then the distance between them in the third column. If you are unsure how to make a table like this from your data look at the section below on [how to make a distance table](#b)
 
 The attributes table can be a table of abiotic factors or habitat types. In the example we have a table of habitat types, giving the proportion of each site covered by each habitat. The dist() function is then used within create_weights to calculate the distance between them. As a result it is important that your attributes are on a similar scale.
 
@@ -73,7 +73,7 @@ If your attributes are not on a similar scale you may want to normalise them. Fo
     100%
     Complete
 
-Creating the weights file can take a while since the function has to compare every site to every other site.  To help see how things are going the function reports on progress through the calculation. the weights file produced is now in the format required by frescalo:
+Creating the weights file can take a while since the function has to compare every site to every other site.  To help see how things are going the function reports on progress to the console. The weights file produced is now in the format required by frescalo:
 
     head(weights)
 
@@ -135,7 +135,7 @@ For the function we are going to use we need our data in a different format to t
     [2,] 6 60
     [3,] 8 80
 
-We then have to options depending on the method we wish to use. If we wish to simply calculate the [euclidean distance](http://en.wikipedia.org/wiki/Euclidean_distance) between sites using the same metric as is used in 'x' and 'y', we use spDists with longlat=FALSE. However, if our 'x' and 'y' represent longitude and latitude and we wish to calculate distance in kilometers using [great-circle distance](http://en.wikipedia.org/wiki/Great-circle_distance), we use spDists with longlat=TRUE:
+We then have two options depending on the method we wish to use. If we wish to simply calculate the [euclidean distance](http://en.wikipedia.org/wiki/Euclidean_distance) between sites using the same metric as is used in 'x' and 'y', we use spDists with longlat=FALSE. However, if our 'x' and 'y' represent longitude and latitude and we wish to calculate distance in kilometers using [great-circle distance](http://en.wikipedia.org/wiki/Great-circle_distance), we use spDists with longlat=TRUE:
 
     # if we want distance in the same units
     distances_xy<-spDists(x,y=x,longlat=FALSE)
@@ -157,8 +157,8 @@ We then have to options depending on the method we wish to use. If we wish to si
 
 To make the distance matrix we have created readable we need to add in our site names:
 
-    row.names(distances_xy)<-location_data[['site']]
-    colnames(distances_xy)<-location_data[['site']]
+    row.names(distances_xy)<-location_data$site
+    colnames(distances_xy)<-location_data$site
     print(distances_xy)
 
              Sparta   Athens   Delphi
@@ -182,4 +182,4 @@ This distance matrix has all the data that we need. However, the frescalo functi
     8 Athens Delphi 20.09975
     9 Delphi Delphi  0.00000
 
-This is now in the format needed for the create_weights function and you can use your 'dist' tables as [described above](#a)
+This is now in the format needed for the create_weights function and you can use your 'dist' table as [described above](#a)
