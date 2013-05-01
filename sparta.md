@@ -2,13 +2,13 @@ The sparta function can be **used to run multiple trend analysis methods** at th
 
 Try the following:
 
-    > # Set your 'sinkdir', this is where output will be saved. frescalo output will be returned 
-    > # to your R environment
-    > sinkdir <- getwd()    
-    > # Load the data
-    > data(ex_dat)
-    > 
-    > sparta_out <- sparta(data = ex_dat,
+    # Set your 'sinkdir', this is where output will be saved. frescalo output will be returned 
+    # to your R environment
+    sinkdir <- getwd()    
+    # Load the data
+    data(ex_dat)
+    
+    sparta_out <- sparta(data = ex_dat,
                         taxon_name = 'Unicorns',
                         time_periods = data.frame(start=c(1980,1990),end=c(1989,1999)),
                         sinkdir = sinkdir,
@@ -18,8 +18,8 @@ Try the following:
                         Run_Basic = T,
                         min.L = 2,
                         min.yrs = 2)
-    >                    
-    > # This may take a minute or so to run
+                        
+    # This may take a minute or so to run
 
 The Run... arguments are used to turn on and off the various trend analysis modules. Here I have turned off frescalo since we just ran it using the frescalo function, but I have left on all the other methods.
 
@@ -46,7 +46,8 @@ Secondly the **mixed models and list length models** are done and progress is re
 
 The function returns the results to your R environment as well as saving them to 'sinkdir'. The returned object is a list (use str(sparta_out) to see the structure in detail). sparta_out$basic_methods gives the **results of the basic methods**, where the number after the column name gives the time periods being compared (here we only have one pair to compare). 
     
-    > head(sparta_out$basic_methods)
+    head(sparta_out$basic_methods)
+
          CONCEPT     plr_1_2  Telfer_1_2 prop.diff_1_2
     1  Species 1 -0.96250478 -1.08496286   -0.45500000
     2 Species 10 -0.10893608 -0.08566245   -0.26666667
@@ -57,7 +58,8 @@ The function returns the results to your R environment as well as saving them to
 
 sparta_out$model_methods provides the **results from the list length (LL) and mixed model (MM)** analyses where they have been run. 
   
-    > head(sparta_out$model_methods)
+    head(sparta_out$model_methods)
+
           CONCEPT     MM_trend   MM_zscore      MM_p MM_cvg
     35  Species 1  0.009919466  1.34653421 0.1781303      4
     5  Species 10  0.000930605  0.03340951 0.9733480      4
