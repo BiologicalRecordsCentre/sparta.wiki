@@ -21,6 +21,7 @@ The attributes table can be a table of abiotic factors or habitat types. In the 
     # Load example attributes table 
     data(sim)
     head(sim)
+
           SQ_SQUARE acidgrass1 arable10k bog10k   bwood10k calcgrass1   cwood10k
     SP00      SP00 0.00000000 0.5037063      0 0.05662500 0.00034375 0.00306875
     SP01      SP01 0.00000000 0.4550000      0 0.14020625 0.00058125 0.00703125
