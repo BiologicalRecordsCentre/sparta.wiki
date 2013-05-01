@@ -1,0 +1,1 @@
+This file creates the weights file required to run [frescalo](https://github.com/BiologicalRecordsCentre/sparta/wiki/frescalo), as outlined in (Hill, 2011). This function takes a table of geographical distances between sites and a table of numeric data from which to calculate similarity (for example, landcover or abiotic data).
