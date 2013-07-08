@@ -1,3 +1,5 @@
+**THE SPARTA FUNCTION IS NO LONGER SUPPORTED. INSTEAD EACH ANALYSIS WITHIN SPARTA() HAS IT'S OWN FUNCTION (EG MIXEDMODEL() LISTLENGTH(), TELFER() ETC)**
+
 The sparta function can be **used to run multiple trend analysis methods** at the same time, including mixed models (Roy *et al*., 2012), list-length (Szabo *et al*., 2010), relative change indices (including Telfer *et al*., 2002) and frescalo (Hill, 2012). 
 
 Try the following:
