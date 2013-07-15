@@ -1,5 +1,8 @@
 To do a **frescalo** analysis of the example data try the following:
     
+    # Load in the sparta package
+    library(sparta)
+
     # Set your 'sinkdir', this is where output will be saved. Some results are also returned 
     # to your R environment
     sinkdir <- getwd()
@@ -7,15 +10,17 @@ To do a **frescalo** analysis of the example data try the following:
     # Load the example data
     data(ex_dat) 
     
-    fres_out <- frescalo(data = ex_dat,
-                         taxon_name = 'Unicorns',
-                         time_periods = data.frame(start=c(1980,1990),end=c(1989,1999)),
-                         sinkdir = sinkdir)
+    # Run the frescalo analysis
+    fres_out<-frescalo(Data = ex_dat,
+                       time_periods = data.frame(start=c(1980,1990),end=c(1989,1999)),
+                       site_col = 'hectad',
+                       sp_col = 'CONCEPT',
+                       start_col = 'TO_STARTDATE',
+                       end_col = 'Date')
 
 You will see a number of different **outputs** come to your console. First is the output from Frescalo itself, reporting on progress through the analysis. 
 
     [1] "loading raw data"
-    [1] "Running Frescalo for Unicorns"
 
     SAVING DATA TO FRESCALO WORKING DIRECTORY
     ********************
@@ -25,20 +30,20 @@ You will see a number of different **outputs** come to your console. First is th
     ********************
 
 
-    C:\Program Files\R\R-2.15.1\library\sparta\exec>cd C:\Program Files\R\R-2.15.1\library\sparta\exec  
+    C:\Program Files\R\R-3.0.0\library\sparta\exec>cd C:\Program Files\R\R-3.0.0\library\sparta\exec  
 
-    C:\Program Files\R\R-2.15.1\library\sparta\exec>Frescalo_2a.exe  
+    C:\Program Files\R\R-3.0.0\library\sparta\exec>Frescalo_2b.exe  
 
 
-    FRESCALO_2a - Trend_analysis using local freqs
-    written by Mark Hill, January-June 2011
+     FRESCALO_2a - Trend_analysis using local freqs
+     written by Mark Hill, January-June 2011
 
-    Input limits:
-        Number of samples =    4000
-        Number of species =    2000
+     Input limits:
+        Number of samples =   10000
+        Number of species =   10000
         Number of time periods =     100
-        Number of observations = 2000000
-        Number of neighbourhood weights =  500000
+        Number of observations = 9999999
+        Number of neighbourhood weights = 5000000
 
     ...
     ...
@@ -47,37 +52,36 @@ You will see a number of different **outputs** come to your console. First is th
 Then you will get reporting on the **progress** made through the generation of output files.
 
     
-    PLOT MAPS AND CALCULATE RESULTS
-    ********************
-
     Building Species List - Complete
-    Setting Up Plotting Device - Complete
-    Plotting General Summary Statistics - Complete
     Outputting Species Results
-      Species 1 of 55 - Species 1 - 22/04/2013 16:05:43
-      Species 2 of 55 - Species 10 - 22/04/2013 16:05:44
-      Species 3 of 55 - Species 11 - 22/04/2013 16:05:44
-      Species 4 of 55 - Species 12 - 22/04/2013 16:05:45
-      Species 5 of 55 - Species 13 - 22/04/2013 16:05:46
-      Species 6 of 55 - Species 14 - 22/04/2013 16:05:47
-      Species 7 of 55 - Species 15 - 22/04/2013 16:05:47
-      Species 8 of 55 - Species 16 - 22/04/2013 16:05:48
-      Species 9 of 55 - Species 17 - 22/04/2013 16:05:49
-      Species 10 of 55 - Species 18 - 22/04/2013 16:05:49
+	Species 1 of 55 - Species 1 - 15/07/2013 09:40:22
+	Species 2 of 55 - Species 10 - 15/07/2013 09:40:22
+	Species 3 of 55 - Species 11 - 15/07/2013 09:40:22
+	Species 4 of 55 - Species 12 - 15/07/2013 09:40:22
+	Species 5 of 55 - Species 13 - 15/07/2013 09:40:22
+	Species 6 of 55 - Species 14 - 15/07/2013 09:40:22
+	Species 7 of 55 - Species 15 - 15/07/2013 09:40:22
+	Species 8 of 55 - Species 16 - 15/07/2013 09:40:22
+	Species 9 of 55 - Species 17 - 15/07/2013 09:40:22
+	Species 10 of 55 - Species 18 - 15/07/2013 09:40:22
     
     ...
     ...
     ...
 
-The frescalo function takes a time_periods argument which states the time periods we want to compare. Here we compare two time periods (1980-1989 & 1990-1999). The function uses these dates to group records for analysis, ensuring that both startdate and enddate fall into one of the defined time periods. If only a single date is provided (i.e. TO_STARTDATE is absent) frescalo assumes records all have day precision.
+Since every dataset is different there are arguments in frescalo that allow you to specify which columns are your date, species, site, etc. There is also flexibility as to whether each observation has a known year (use 'year_col') or whether observations are associated with a year range (use 'start_col' and 'end_col'). The frescalo function takes a time_periods argument which states the time periods we want to compare (you can use more than two). These time periods are given in a dataframe with start year in the first column and end year in the second column. In this example we compare two time periods (1980-1989 & 1990-1999). The function uses these years to group records for analysis ensuring that both start_coland end_col (if used) fall into one of the defined time periods.
 
 The function you just ran returned a **'frescalo' class object** to 'fres_out', try some of these methods:
 
     print(fres_out)
     head(fres_out)
+
+    # plot() on a frescalo object produces a nice summary graphic
+    # but currently this only works for UK national grid data using
+    # hectads. We are working to produce a more general method.
     plot(fres_out)
     
-*print()* (and *summary()*) provide a **summary** of the frescalo analysis undertaken, while head provides a preview of each element in the object that is returned. The graphs created by *plot()* provide some useful information: Top left is a map of the number of species of unicorn in each gridcell, taken from the raw data. Top right is the re-scaled number of species, taking into account the uneven recording effort in the raw data. Bottom left is the distribution of recording effort (white = high effort, red = low effort). Bottom right is a histogram of species trends. This blue line represents no change with species to the right increasing. The red line is a fitted density function. **Note that currently this will only function with UK grid reference data**
+*print()* (and *summary()*) provide a **summary** of the frescalo analysis undertaken, while head provides a preview of each element in the object that is returned. The graphs created by *plot()* provide some useful information: Top left is a map of the number of species in each gridcell, taken from the raw data. Top right is the re-scaled number of species, taking into account the uneven recording effort in the raw data. Bottom left is the distribution of recording effort (white = high effort, red = low effort). Bottom right is a histogram of species trends. The blue line represents no change with species to the right increasing. The red line is a fitted density function. **Note that currently this will only function with UK grid reference data**
 
 The **full results** can be found in the elements of 'fres_out' (shown below), fres_out$trend, fres_out$freq, fres_out$stat and fres_out$lm_stats. Additionally fres_out$log contains information from frescalo's log file and fres_out$path gives the file path to where these are saved (within the working directory you specified earlier). For more details on these elements take a look at the **frescalo help file** (enter '?frescalo' into the R console).
 
@@ -142,9 +146,7 @@ The **full results** can be found in the elements of 'fres_out' (shown below), f
     5     2.531512  0.4125053  FALSE
     6   -18.126925 -2.9585022   TRUE
 
-Also produced is a .pdf with species specific results. Navigate to the folder you specified for your output (type sinkdir into R for the location). Open 'Unicorns_frescaloXXXXXX/Maps_Results/Standard Frescalo Plots.pdf'. The first page of the .pdf shows the summary statistics for all species. Subsequent pages show the distribution, neighbourhood frequency, adjusted frequency and time factor plot for each species included in the analysis.  
-
-Since sparta has be developed for use in the UK to date, some features may not function as expected for data from other regions. If working with data from outside the UK Plot_Fres (an argument in *frescalo()*) should be set to false, since mapping for regions other than the UK are still in development. Similarly plot(fres_out) will be unable to draw maps for data not on the UK national grid. However, as long as a weights file is provided, all other features should function.
+If plot_fres is set to *TRUE* a .pdf with species specific results is also produced however this currently only work with UK grid data (we are working on generalising this feature). If you use the plot_fres feature your maps will be saved here: ~/Maps_Results/Standard Frescalo Plots.pdf'. The first page of the .pdf shows the summary statistics for all species. Subsequent pages show the distribution, neighbourhood frequency, adjusted frequency and time factor plot for each species included in the analysis.  
 
 __________
 
