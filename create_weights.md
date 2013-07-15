@@ -77,13 +77,13 @@ Creating the weights file can take a while since the function has to compare eve
 
     head(weights)
 
-      target neighbour weight
-    1   SP99      SP66 0.0000
-    2   SP99      SP77 0.0337
-    3   SP99      SP85 0.0013
-    4   SP99      SP87 0.0995
-    5   SP99      SP88 0.6261
-    6   SP99      SP89 0.3133
+        target neighbour weight
+     1   SP99      SP77 0.0084
+     2   SP99      SP78 0.0009
+     3   SP99      SP85 0.0013
+     4   SP99      SP87 0.0995
+     5   SP99      SP88 0.2889
+     6   SP99      SP89 0.0670
 
 We can now use this weights file in frescalo as follows:
 
@@ -94,15 +94,20 @@ We can now use this weights file in frescalo as follows:
     data(ex_dat)
 
     # Run frescalo
-    fres_out <- frescalo(data = ex_dat,
-                     taxon_name = 'Unicorns',
-                     time_periods = data.frame(start=c(1980,1990),end=c(1989,1999)),
-                     sinkdir = sinkdir,
-                     Fres_weights=weights)
+    fres_out<-frescalo(Data=ex_dat,
+                       sinkdir=sinkdir,
+                       time_periods=data.frame(start=c(1980,1990),end=c(1989,1999)),
+                       site_col='hectad',
+                       sp_col='CONCEPT',
+                       start_col='TO_STARTDATE',
+                       end_col='Date',
+                       Fres_weights=weights)
 
 Since the example weights file we have generated in this tutorial is only for a square in the center of England you can see frescalo has limited its analysis to this area.
+    
+    plot(fres_out)
 
-![Example 1](http://i1286.photobucket.com/albums/a619/BRCsparta/example1_zps3f18f6e5.jpg)
+![Example 1](http://i1286.photobucket.com/albums/a619/BRCsparta/example1_zpseb9f2c19.jpg)
 
 <a id="b"></a>
 ## How to make a distance table
