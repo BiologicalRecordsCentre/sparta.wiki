@@ -9,6 +9,7 @@ We have developed tutorials for a few of the functions in the package:
 * [frescalo](https://github.com/BiologicalRecordsCentre/sparta/wiki/frescalo) - A function for using Frescalo (Hill, 2011), a tool for analysing occurrence data when recording effort is not known.
 * [mixedModel](https://github.com/BiologicalRecordsCentre/sparta/wiki/mixedModel) - A function for using the mixed model analysis used by Roy *et al* (2011)
 * [plot_GIS](https://github.com/BiologicalRecordsCentre/sparta/wiki/plot_GIS) - A function for plotting GIS data
+* [plr](https://github.com/BiologicalRecordsCentre/sparta/wiki/plr) - A function for undertaking a Power Law Residuals analysis for comparing two time periods.
 * [sparta](https://github.com/BiologicalRecordsCentre/sparta/wiki/sparta) - **[No longer supported]** A function that implements a range of methods used to analyses trends in unstructured occurrence datasets
 * [telfer](https://github.com/BiologicalRecordsCentre/sparta/wiki/telfer) - A function for calculating Telfer's Change Index by comparing time periods. 
 
