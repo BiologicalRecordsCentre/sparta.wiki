@@ -17,7 +17,7 @@ This simple method gives the proportional change in the number of sites occupied
                              start_col = 'TO_STARTDATE',
                              end_col = 'Date')
 
-Since this method is designed to compare two time periods, and we have provided three, the function undertakes all possible pairwise comparisons
+Since this method is designed to compare two time periods, and we have provided three, the function undertakes all possible pairwise comparisons. The parameter *min_sq* specifies the minimum number of squares occupied in the first time period in order for a trend to be calculated for a species. This ensures that potentially inaccurate large changes are not generated. The analysis for each species is independent of all other species and the values are therefore not relative.
 
     head(propDiff_out)
 
@@ -28,3 +28,5 @@ Since this method is designed to compare two time periods, and we have provided 
     4 Species 12           NA           NA           NA
     5 Species 13  -0.26530612   -0.6071429   -0.4652778
     6 Species 14  -0.07142857   -0.7500000   -0.7307692
+
+The output column names indicate the time periods compared and NA's indicate species time period combinations that did not meet the min_sq specified.
