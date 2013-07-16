@@ -51,10 +51,9 @@ In this example *min_sp* has been set to 1 as the example dataset is very sparse
     6  -43.89474
 
 For each pair of time periods being compared 5 columns are produced, prefixed by the index of the time periods being compared. 
-* *gridcells1* and *gridcells1* give the number of cells occupied in each time period (1st and 2nd respectively) after removing sites that do not meet the selection criteria. 
+* *gridcells1* and *gridcells2* give the number of cells occupied in each time period (1st and 2nd respectively) after removing sites that do not meet the selection criteria. 
 * *relDist1* and *relDist2* give the relative distributions for each time period.
-* *trend* gives the percentage change.
-
+* *change* gives the percentage change between the earlier and latter time period.
 
 __________
 
