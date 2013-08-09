@@ -7,6 +7,7 @@ We have developed tutorials for a few of the functions in the package:
 
 * [create_weights](https://github.com/BiologicalRecordsCentre/sparta/wiki/create_weights) - A function for creating a frescalo weights file  
 * [frescalo](https://github.com/BiologicalRecordsCentre/sparta/wiki/frescalo) - A function for using Frescalo (Hill, 2011), a tool for analysing occurrence data when recording effort is not known.
+* [maes](https://github.com/BiologicalRecordsCentre/sparta/wiki/maes) - A function applying the [Maes et al, (2012)](http://www.sciencedirect.com/science/article/pii/S0006320711004393) method to estimate a percentage change in distribution area.
 * [mixedModel](https://github.com/BiologicalRecordsCentre/sparta/wiki/mixedModel) - A function for using the mixed model analysis used by Roy *et al* (2011)
 * [plot_GIS](https://github.com/BiologicalRecordsCentre/sparta/wiki/plot_GIS) - A function for plotting GIS data
 * [plr](https://github.com/BiologicalRecordsCentre/sparta/wiki/plr) - A function for undertaking a Power Law Residuals analysis for comparing two time periods.
