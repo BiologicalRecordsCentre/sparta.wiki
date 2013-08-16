@@ -13,6 +13,7 @@ To do a **frescalo** analysis of the example data try the following:
     # Run the frescalo analysis
     fres_out<-frescalo(Data = ex_dat,
     time_periods = data.frame(start=c(1980,1990),end=c(1989,1999)),
+    sinkdir = sinkdir,
     site_col = 'hectad',
     sp_col = 'CONCEPT',
     start_col = 'TO_STARTDATE',
