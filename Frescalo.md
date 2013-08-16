@@ -124,27 +124,27 @@ The **full results** can be found in the elements of 'fres_out' (shown below), f
 
      head(fres_out$lm_stats)
 
-       SPECIES       NAME       b         a b_std_err b_tval b_pval a_std_err a_tval
-    1       S1  Species 1 -0.0194  39.12830        NA     NA     NA        NA     NA
-    12      S2 Species 10  0.0015  -2.73375        NA     NA     NA        NA     NA
-    23      S3 Species 11 -0.0127  25.55215        NA     NA     NA        NA     NA
-    34      S4 Species 12 -0.0278  55.44710        NA     NA     NA        NA     NA
-    45      S5 Species 13 -0.0003   1.18435        NA     NA     NA        NA     NA
-    52      S6 Species 14  0.0064 -12.55280        NA     NA     NA        NA     NA
-       a_pval adj_r2 r2 F_val F_num_df F_den_df   Ymin   Ymax       Z_VAL SIG_95
-    1      NA     NA  1    NA        1        0 1984.5 1994.5 -2.79723653   TRUE
-    12     NA     NA  1    NA        1        0 1984.5 1994.5  0.23198034  FALSE
-    23     NA     NA  1    NA        1        0 1984.5 1994.5 -0.64040216  FALSE
-    34     NA     NA  1    NA        1        0 1984.5 1994.5 -1.95774648  FALSE
-    45     NA     NA  1    NA        1        0 1984.5 1994.5 -0.03984798  FALSE
-    52     NA     NA  1    NA        1        0 1984.5 1994.5  1.03011645  FALSE
-        change_10yr
-    1   -6.29914826
-    12   0.59882828
-    23  -4.82190315
-    34 -11.03196266
-    45  -0.09736837
-    52   2.68694210
+        SPECIES       NAME       b         a b_std_err b_tval b_pval a_std_err a_tval
+     1       S1  Species 1 -0.0194  39.12830        NA     NA     NA        NA     NA
+     12      S2 Species 10  0.0015  -2.73375        NA     NA     NA        NA     NA
+     23      S3 Species 11 -0.0127  25.55215        NA     NA     NA        NA     NA
+     34      S4 Species 12 -0.0278  55.44710        NA     NA     NA        NA     NA
+     45      S5 Species 13 -0.0003   1.18435        NA     NA     NA        NA     NA
+     52      S6 Species 14  0.0064 -12.55280        NA     NA     NA        NA     NA
+        a_pval adj_r2 r2 F_val F_num_df F_den_df   Ymin   Ymax       Z_VAL SIG_95
+     1      NA     NA  1    NA        1        0 1984.5 1994.5 -2.79723653   TRUE
+     12     NA     NA  1    NA        1        0 1984.5 1994.5  0.23198034  FALSE
+     23     NA     NA  1    NA        1        0 1984.5 1994.5 -0.64040216  FALSE
+     34     NA     NA  1    NA        1        0 1984.5 1994.5 -1.95774648  FALSE
+     45     NA     NA  1    NA        1        0 1984.5 1994.5 -0.03984798  FALSE
+     52     NA     NA  1    NA        1        0 1984.5 1994.5  1.03011645  FALSE
+         change_10yr
+     1   -6.29914826
+     12   0.59882828
+     23  -4.82190315
+     34 -11.03196266
+     45  -0.09736837
+     52   2.68694210 
 
 If plot_fres is set to *TRUE* a .pdf with species specific results is also produced however this currently only work with UK grid data (we are working on generalising this feature). If you use the plot_fres feature your maps will be saved here: ~/Maps_Results/Standard Frescalo Plots.pdf'. The first page of the .pdf shows the summary statistics for all species. Subsequent pages show the distribution, neighbourhood frequency, adjusted frequency and time factor plot for each species included in the analysis.
 
