@@ -87,7 +87,7 @@ Creating the weights file can take a while since the function has to compare eve
 
 We can now use this weights file in frescalo as follows:
 
-    # Set up a director to save output
+    # Set up a directory to save output
     sinkdir <- getwd()
 
     #  Load example dataset
