@@ -107,6 +107,8 @@ Since the example weights file we have generated in this tutorial is only for a 
     
     plot(fres_out)
 
+Note: the plot method for frescalo objects is currently only supported for UK national grid data.
+
 ![Example 1](http://i1286.photobucket.com/albums/a619/BRCsparta/example1_zpseb9f2c19.jpg)
 
 <a id="b"></a>
