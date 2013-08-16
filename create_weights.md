@@ -51,7 +51,7 @@ The attributes table can be a table of abiotic factors or habitat types. In the 
     SP04          0          0 0.07882500 0.01557500
     SP05          0          0 0.03086250 0.00705625
 
-If your attributes are not on a similar scale you may want to normalise them. For example, you might have a measure of mean altitude in meters that ranges from 20m to 1000m and a measure of humidity that ranges from 0.6% to 0.9%. In this scenario altitude will have a much greater impact on your similarity measure. To normalise your attributes you can use the arguement 'normalise = TRUE'. This divides all values in each column by the maximum for that column, re-scaling everything to 0-1. Since the example data is all measured as proportions I have chosen not to normalise. You can now run the weights creation function:<a id="a"></a>
+If your attributes are not on a similar scale you may want to normalise them. For example, you might have a measure of mean altitude in meters that ranges from 20m to 1000m and a measure of humidity that ranges from 0.6 to 0.9. In this scenario altitude will have a much greater impact on your similarity measure. To normalise your attributes you can use the arguement 'normalise = TRUE'. This divides all values in each column by the maximum for that column, re-scaling everything to 0-1. Since the example data is all measured as proportions I have chosen not to normalise. You can now run the weights creation function:<a id="a"></a>
 
      weights<-create_weights(dist=dist,
                              sim=sim,
