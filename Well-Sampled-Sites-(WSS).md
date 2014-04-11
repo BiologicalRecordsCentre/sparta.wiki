@@ -1,8 +1,8 @@
-This function undertakes a 'mixed-model' analysis as laid out by [Roy *et al* (2012)](http://onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00146.x/abstract). This method accounts for variation in recording intensity between sites and excludes data that may introduce error into trend estimates.
+This function undertakes a 'Well Sampled Sites' (WSS) analysis as laid out by [Roy *et al* (2012)](http://onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00146.x/abstract). This method accounts for variation in recording intensity between sites and excludes data that may introduce error into trend estimates.
 
-The mixed model approach uses continuous time in contrast to some of the other methods in sparta. That is to say that rather than comparing two time periods the mixed model method predicts the trend in occurrence over time using a generalised linear mixed-effects model.
+The approach, based on a mixed effects model, uses continuous time in contrast to some of the other methods in sparta. That is to say that rather than comparing two time periods the WSS method predicts the trend in occurrence over time using a generalised linear mixed-effects model.
 
-Another strength of the mixed model is that poor quality data that might result in inaccurate models is removed prior to analysis
+Another strength of WSS is that poor quality data that might result in inaccurate models is removed prior to analysis
 
     # Load the sparta library
     library(sparta)
@@ -11,16 +11,16 @@ Another strength of the mixed model is that poor quality data that might result 
     data(ex_dat)
 
     # Run the mixed model analysis
-    MM_out<-mixedModel(Data=ex_dat,
-                       year_range=c(1970,2000),
-                       min_list=1,
-                       min_years=2,
-                       site_col='kmsq',
-                       sp_col='CONCEPT',
-                       start_col='TO_STARTDATE',
-                       end_col='Date')
+    MM_out<-WSS(Data=ex_dat,
+                year_range=c(1970,2000),
+                min_list=1,
+                min_years=2,
+                site_col='kmsq',
+                sp_col='CONCEPT',
+                start_col='TO_STARTDATE',
+                end_col='Date')
 
-*min_list* and *min_years* specify the requirements you are placing on the data for it to be included in the analysis. In this instance we are saying that we are only including data from visits that returns more than 1 species, and only from sites where this criteria was fulfilled in 2 or more years. We can also specify the year range are interesting using *year_range*, this will have the same effect as subsetting your data manually and then running mixedModel without specifying year_range. Since every dataset is different there are arguments in mixedModel that allow you to specify which columns are your date, species, site, etc. There is also flexibility as to whether each observation has a known year (use 'year_col') or whether observations are associated with a year range (use 'start_col' and 'end_col').
+*min_list* and *min_years* specify the requirements you are placing on the data for it to be included in the analysis. In this instance we are saying that we are only including data from visits that return more than 1 species, and only from sites where this criteria was fulfilled in 2 or more years. We can also specify the year range using *year_range*, this will have the same effect as subsetting your data manually and then running WSS without specifying year_range. Since every dataset is different there are arguments in WSS that allow you to specify which columns are your date, species, site, etc. There is also flexibility as to whether each observation has a known year (use 'year_col') or whether observations are associated with a year range (use 'start_col' and 'end_col').
 
 When the analysis is running progress will be reported to the console
 
@@ -40,7 +40,7 @@ When fitting models to large datasets this process can take some time and use a 
 The mixed model requires that observations are accurate to the day. As a result observations will be removed from the analysis if the start and end dates are different. This happens in the above example:
 
     Warning messages:
-    1: In mixedModel(Data = ex_dat, year_range = c(1970, 2000), min_list = 1,  :
+    1: In WSS(Data = ex_dat, year_range = c(1970, 2000), min_list = 1,  :
       1307 rows of data were removed as start date and end date were from different dates
 
 Additionally we will get any warnings generated during the modelling process. In this example we have a few models that had problems reacting convergence.
@@ -76,7 +76,7 @@ These model warnings are captured in the output
     Species 13         155 -8.529735e+00
     Species 14          14  1.175604e+02
 
-For details of what these results mean see the mixedModel help file by typing '?mixedModel' into the R console. In short, *year* columns give details of the trend estimate, *change_...* gives the percentage change over a given time period and is dependent on the arguments *trend_option* and *NYears*, while *cvg_code* captures information on model warnings. cvg (convergence) codes can be looked up using the function cvg_codes, (use ?cvg_codes for more information).
+For details of what these results mean see the WSS help file by typing '?WSS' into the R console. In short, *year* columns give details of the trend estimate, *change_...* gives the percentage change over a given time period and is dependent on the arguments *trend_option* and *NYears*, while *cvg_code* captures information on model warnings. cvg (convergence) codes can be looked up using the function cvg_codes, (use ?cvg_codes for more information).
 __________
 
 ###References
