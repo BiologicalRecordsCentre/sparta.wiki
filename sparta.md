@@ -88,7 +88,7 @@ This example data could be interpreted in the following way: Species 10 has a sl
 
 __________
 
-###References
+### References
 
 >Hill, M.H. (2011) Local frequency as a key to interpreting species occurrence data when recording effort is not known. Methods in Ecology & Evolution, 3 (1), 195-205.
 
